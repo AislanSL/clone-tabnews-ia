@@ -13,10 +13,27 @@ body {
   color: #111111;
 }
 
-h1 {
-  margin: 0;
+main {
+  max-width: 40rem;
   padding: 0 16px;
-  font-size: clamp(2rem, 8vw, 5rem);
   text-align: center;
-  letter-spacing: 0.05em;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 8vw, 4rem);
+}
+
+.frase {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.total {
+  margin-top: 2rem;
+  font-weight: 600;
+}
+
+a {
+  color: #0969da;
 }
