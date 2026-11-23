@@ -15,3 +15,4 @@
 - `npm run dev` — servidor de desenvolvimento
 - `npm run build` — build de produção
 - `npm run start` — servidor de produção
+- `npm run lint` — ESLint (flat config em `eslint.config.mjs`)

@@ -8,14 +8,11 @@ const TABNEWS_URL = "https://www.tabnews.com.br";
 
 async function getTotalContents() {
   try {
-    const response = await fetch(
-      `${TABNEWS_URL}/api/v1/contents?per_page=1`,
-      {
-        next: { revalidate },
-        // Não deixa uma API lenta segurar a geração da página.
-        signal: AbortSignal.timeout(3000),
-      },
-    );
+    const response = await fetch(`${TABNEWS_URL}/api/v1/contents?per_page=1`, {
+      next: { revalidate },
+      // Não deixa uma API lenta segurar a geração da página.
+      signal: AbortSignal.timeout(3000),
+    });
     if (!response.ok) return null;
     const total = Number(response.headers.get("x-pagination-total-rows"));
     return Number.isFinite(total) ? total : null;
