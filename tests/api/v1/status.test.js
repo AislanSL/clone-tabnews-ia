@@ -50,8 +50,4 @@ describe("GET /api/v1/status", () => {
       database.max_connections,
     );
   });
-
-  test("responde à requisição", async () => {
-    await fetch(`${baseUrl}/api/v1/status`);
-  });
 });
