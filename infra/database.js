@@ -1,9 +1,18 @@
 import { Pool } from "pg";
 
+// O pg já trata estes modos como verify-full, mas emite um aviso porque eles vão
+// ficar mais fracos na versão 9. Explicitar o modo mantém a verificação.
+function withExplicitSslMode(url) {
+  return url.replace(
+    /([?&]sslmode=)(?:prefer|require|verify-ca)(?=&|$)/,
+    "$1verify-full",
+  );
+}
+
 function getConnectionConfig() {
   if (process.env.DATABASE_URL) {
     return {
-      connectionString: process.env.DATABASE_URL,
+      connectionString: withExplicitSslMode(process.env.DATABASE_URL),
       // SSL com verificação do certificado. Um sslmode na URL tem prioridade,
       // então um banco sem SSL pode usar "?sslmode=disable".
       ssl: true,
